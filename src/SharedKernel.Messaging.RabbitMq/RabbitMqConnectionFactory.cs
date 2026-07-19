@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 
-namespace Common.Infrastructure.Messaging;
+namespace SharedKernel.Messaging.RabbitMq;
 
 public interface IRabbitMqConnectionFactory
 {

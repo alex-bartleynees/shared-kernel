@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Builder;
 
-namespace Common.Abstractions;
+namespace SharedKernel.AspNetCore;
 
 public interface IEndpointDefinition
 {

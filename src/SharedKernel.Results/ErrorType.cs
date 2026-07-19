@@ -1,4 +1,4 @@
-namespace Common.Abstractions.Results;
+namespace SharedKernel.Results;
 
 /// <summary>
 /// Semantic classification of an <see cref="Error"/>. This is intentionally

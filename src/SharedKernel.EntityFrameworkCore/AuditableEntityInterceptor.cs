@@ -1,8 +1,8 @@
-using Common.Abstractions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using SharedKernel.Abstractions;
 
-namespace Common.Infrastructure.Interceptors;
+namespace SharedKernel.EntityFrameworkCore;
 
 public class AuditableEntityInterceptor : SaveChangesInterceptor
 {

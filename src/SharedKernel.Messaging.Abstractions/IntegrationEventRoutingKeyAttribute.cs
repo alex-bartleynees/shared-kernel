@@ -1,4 +1,4 @@
-namespace Common.Abstractions.Messaging;
+namespace SharedKernel.Messaging.Abstractions;
 
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
 public class IntegrationEventRoutingKeyAttribute : Attribute

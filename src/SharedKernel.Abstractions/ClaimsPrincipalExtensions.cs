@@ -1,6 +1,6 @@
 using System.Security.Claims;
 
-namespace Common.Abstractions.Extensions;
+namespace SharedKernel.Abstractions;
 
 public static class ClaimsPrincipalExtensions
 {

@@ -1,4 +1,4 @@
-namespace Common.Abstractions.Results;
+namespace SharedKernel.Results;
 
 /// <summary>
 /// A failure descriptor produced by the application/domain layers.

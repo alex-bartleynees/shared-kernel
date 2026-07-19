@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>SharedKernel.Messaging.Abstractions</PackageId>
+    <Description>Transport-agnostic messaging contracts: IMessagePublisher, IMessageConsumer, IIntegrationEventHandler, the IntegrationEvent base record, and IntegrationEventRoutingKeyAttribute. Zero dependencies.</Description>
+    <PackageTags>shared-kernel;messaging;integration-events;abstractions</PackageTags>
+  </PropertyGroup>
+
+</Project>

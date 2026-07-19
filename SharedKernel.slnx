@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Solution>
-  <Folder Name="src">
-    <Project Path="src/Common.Abstractions/Common.Abstractions.csproj" />
-    <Project Path="src/Common.Infrastructure/Common.Infrastructure.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/SharedKernel.Results/SharedKernel.Results.csproj" />
+    <Project Path="src/SharedKernel.Messaging.Abstractions/SharedKernel.Messaging.Abstractions.csproj" />
+    <Project Path="src/SharedKernel.Abstractions/SharedKernel.Abstractions.csproj" />
+    <Project Path="src/SharedKernel.AspNetCore/SharedKernel.AspNetCore.csproj" />
+    <Project Path="src/SharedKernel.Messaging.RabbitMq/SharedKernel.Messaging.RabbitMq.csproj" />
+    <Project Path="src/SharedKernel.EntityFrameworkCore/SharedKernel.EntityFrameworkCore.csproj" />
   </Folder>
 </Solution>

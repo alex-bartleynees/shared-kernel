@@ -1,4 +1,4 @@
-namespace Common.Abstractions.Results;
+namespace SharedKernel.Results;
 
 public class Result
 {

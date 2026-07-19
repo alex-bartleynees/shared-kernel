@@ -1,13 +1,12 @@
 using System.Text;
 using System.Text.Json;
-using Common.Abstractions.Messaging;
-using Common.Infrastructure.Utils;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
+using SharedKernel.Messaging.Abstractions;
 
-namespace Common.Infrastructure.Messaging;
+namespace SharedKernel.Messaging.RabbitMq;
 
 public class RabbitMqConsumer : IMessageConsumer, IAsyncDisposable
 {
@@ -32,21 +31,8 @@ public class RabbitMqConsumer : IMessageConsumer, IAsyncDisposable
       var connection = await connectionFactory.CreateConnection();
       var channel = await connection.CreateChannelAsync();
 
-      await channel.ExchangeDeclareAsync(
-              exchange: MessagingConstants.ExchangeName,
-              type: MessagingConstants.ExchangeType,
-              durable: true,
-              autoDelete: false
-          );
-
-      // Declare Dead Letter Exchange
-      await channel.ExchangeDeclareAsync(
-              exchange: MessagingConstants.DeadLetterExchangeName,
-              type: "direct",
-              durable: true,
-              autoDelete: false
-          );
-
+      // Exchanges are declared per-subscription (see Subscribe) so a single consumer can bind
+      // queues across multiple exchanges (e.g. this app's own plus another product's).
       await channel.BasicQosAsync(
               prefetchSize: 0,
               prefetchCount: 10,
@@ -57,20 +43,41 @@ public class RabbitMqConsumer : IMessageConsumer, IAsyncDisposable
     });
   }
 
-  public async Task Subscribe<T>(string queueName, string routingKey, Func<T, Task> handler) where T : class
+  public async Task Subscribe<T>(string queueName, string routingKey, Func<T, Task> handler,
+      string? exchange = null, string? deadLetterExchange = null) where T : class
   {
     if (Interlocked.CompareExchange(ref _disposed, 0, 0) == 1)
     {
       throw new ObjectDisposedException(nameof(RabbitMqConsumer));
     }
 
+    var targetExchange = string.IsNullOrEmpty(exchange) ? _options.ExchangeName : exchange;
+    var targetDlx = string.IsNullOrEmpty(deadLetterExchange) ? _options.DeadLetterExchangeName : deadLetterExchange;
+
     await _subscribeLock.WaitAsync();
     try
     {
       var channel = await _channel;
 
+      // Declare the exchange this queue binds to (idempotent). Done here rather than at channel
+      // creation so one consumer can bind across multiple exchanges.
+      await channel.ExchangeDeclareAsync(
+          exchange: targetExchange,
+          type: _options.ExchangeType,
+          durable: true,
+          autoDelete: false
+      );
+
+      // Declare the Dead Letter Exchange for this queue (idempotent).
+      await channel.ExchangeDeclareAsync(
+          exchange: targetDlx,
+          type: "direct",
+          durable: true,
+          autoDelete: false
+      );
+
       // Declare Dead Letter Queue
-      var dlqName = queueName + MessagingConstants.DeadLetterQueueSuffix;
+      var dlqName = queueName + _options.DeadLetterQueueSuffix;
       await channel.QueueDeclareAsync(
           queue: dlqName,
           durable: true,
@@ -82,14 +89,14 @@ public class RabbitMqConsumer : IMessageConsumer, IAsyncDisposable
       // Bind DLQ to DLX
       await channel.QueueBindAsync(
           queue: dlqName,
-          exchange: MessagingConstants.DeadLetterExchangeName,
+          exchange: targetDlx,
           routingKey: routingKey
       );
 
       // Declare main queue with DLX configured
       var queueArgs = new Dictionary<string, object?>
             {
-                { "x-dead-letter-exchange", MessagingConstants.DeadLetterExchangeName },
+                { "x-dead-letter-exchange", targetDlx },
                 { "x-dead-letter-routing-key", routingKey }
             };
 
@@ -103,7 +110,7 @@ public class RabbitMqConsumer : IMessageConsumer, IAsyncDisposable
 
       await channel.QueueBindAsync(
           queue: queueName,
-          exchange: MessagingConstants.ExchangeName,
+          exchange: targetExchange,
           routingKey: routingKey
       );
 
@@ -162,7 +169,7 @@ public class RabbitMqConsumer : IMessageConsumer, IAsyncDisposable
           if (retryCount < _options.MaxRetryCount)
           {
             // Requeue with incremented retry count
-            await RequeueMessageWithDelay(channel, ea, body, retryCount + 1, routingKey);
+            await RequeueMessageWithDelay(channel, ea, body, retryCount + 1, targetExchange, routingKey);
             await channel.BasicAckAsync(ea.DeliveryTag, multiple: false);
 
             _logger.LogInformation(
@@ -225,6 +232,7 @@ public class RabbitMqConsumer : IMessageConsumer, IAsyncDisposable
       BasicDeliverEventArgs ea,
       byte[] body,
       int newRetryCount,
+      string exchange,
       string routingKey)
   {
     var properties = new BasicProperties
@@ -257,7 +265,7 @@ public class RabbitMqConsumer : IMessageConsumer, IAsyncDisposable
     }
 
     await channel.BasicPublishAsync(
-        exchange: MessagingConstants.ExchangeName,
+        exchange: exchange,
         routingKey: routingKey,
         mandatory: false,
         basicProperties: properties,

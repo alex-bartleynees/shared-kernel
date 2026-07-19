@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace Common.Infrastructure.Utils;
+namespace SharedKernel.Messaging.RabbitMq;
 
 public class AsyncLazy<T>(Func<Task<T>> valueFactory) : Lazy<Task<T>>(() => Task.Run(valueFactory))
 {

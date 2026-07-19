@@ -1,4 +1,4 @@
-namespace Common.Abstractions;
+namespace SharedKernel.Abstractions;
 
 public interface IAuditable
 {

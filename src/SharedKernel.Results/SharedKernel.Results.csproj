@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>SharedKernel.Results</PackageId>
+    <Description>Result/Error types for a functional error-handling style: Result, Result&lt;T&gt;, Error, ErrorType and Match extensions. Transport-agnostic; zero dependencies.</Description>
+    <PackageTags>shared-kernel;result;error-handling;railway;functional</PackageTags>
+  </PropertyGroup>
+
+</Project>

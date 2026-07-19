@@ -1,4 +1,4 @@
-namespace Common.Abstractions.Messaging;
+namespace SharedKernel.Messaging.Abstractions;
 
 public abstract record IntegrationEvent
 {

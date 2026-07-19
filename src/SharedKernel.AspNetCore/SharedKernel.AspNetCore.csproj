@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>SharedKernel.AspNetCore</PackageId>
+    <Description>ASP.NET Core building blocks for the shared kernel: the IEndpointDefinition minimal-API registration convention.</Description>
+    <PackageTags>shared-kernel;aspnetcore;minimal-api;endpoints</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>

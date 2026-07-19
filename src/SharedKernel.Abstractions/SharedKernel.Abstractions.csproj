@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>SharedKernel.Abstractions</PackageId>
+    <Description>Core cross-cutting abstractions: the IAuditable contract and ClaimsPrincipal.GetUserId() extension. Zero dependencies.</Description>
+    <PackageTags>shared-kernel;abstractions;auditing;claims</PackageTags>
+  </PropertyGroup>
+
+</Project>
