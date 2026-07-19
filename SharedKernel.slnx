@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Solution>
+  <Folder Name="src">
+    <Project Path="src/Common.Abstractions/Common.Abstractions.csproj" />
+    <Project Path="src/Common.Infrastructure/Common.Infrastructure.csproj" />
+  </Folder>
+</Solution>

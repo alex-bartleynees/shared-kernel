@@ -1,0 +1,30 @@
+## Rider
+.idea/
+*.sln.iml
+
+## Visual Studio Code
+.vscode/
+
+## Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## NuGet
+nupkgs/
+*.nupkg
+*.snupkg
+
+## Git
+.git/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## MinVer
+.minver
