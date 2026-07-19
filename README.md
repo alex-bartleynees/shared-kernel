@@ -4,8 +4,14 @@ Shared kernel packages for the DopamineKick ecosystem. This repository contains 
 
 ## Packages
 
-- **SharedKernel.Abstractions** — result types, endpoint definitions, auditing contracts, telemetry, and messaging abstractions.
-- **SharedKernel.Infrastructure** — RabbitMQ publisher/consumer, entity interceptors, async utilities, and messaging infrastructure.
+| Package | Description |
+|---|---|
+| **SharedKernel.Results** | `Result<T>` / `Error` types for railway-oriented error handling |
+| **SharedKernel.Abstractions** | Claims principal extensions and `IAuditable` contract |
+| **SharedKernel.AspNetCore** | `IEndpointDefinition` for minimal API endpoint registration |
+| **SharedKernel.EntityFrameworkCore** | `AuditableEntityInterceptor` for automatic audit field population |
+| **SharedKernel.Messaging.Abstractions** | `IntegrationEvent`, publisher/consumer interfaces, and routing key attribute |
+| **SharedKernel.Messaging.RabbitMq** | RabbitMQ implementation of the messaging abstractions |
 
 ## Authentication
 
