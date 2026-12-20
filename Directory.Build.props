@@ -12,6 +12,7 @@
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
 
     <!-- MinVer -->
+    <MinVerTagPrefix>v</MinVerTagPrefix>
     <MinVerVerbosity>quiet</MinVerVerbosity>
 
     <!-- Package defaults (overrideable per-project) -->
